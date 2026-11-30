@@ -70,7 +70,6 @@
     }
   ],
   "schema:isAccessibleForFree": true,
-  "schema:datePublished": "",
   "schema:identifier": {
     "@type": [
       "schema:PropertyValue"
