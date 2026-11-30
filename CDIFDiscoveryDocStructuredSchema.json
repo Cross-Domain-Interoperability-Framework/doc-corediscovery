@@ -45,24 +45,10 @@
       "description": "The URI for the resource should be the @id value for the root of the JSON instance document tree. Must be an IRI (e.g. https://doi.org/..., urn:..., or a relative URI like #localid). Note that this identifier can be interpreted to identify the resource that is the subject of this metadata record, or the JSON-LD object that is the digital object containing the metadata information."
     },
     "@type": {
-      "description": "a schema.org Class that specifies the expected information content for the metadata record. The array must include at least one schema.org type value. Default is schema:Dataset.",
+      "description": "The types of the described resource. The array must include schema:Dataset. Further types may be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode, schema:Product) or from other vocabularies (e.g. dcat:Dataset), so a record can state its domain or catalogue types alongside the schema.org one.",
       "type": "array",
       "items": {
-        "type": "string",
-        "enum": [
-          "schema:CreativeWork",
-          "schema:SoftwareApplication",
-          "schema:SoftwareSourceCode",
-          "schema:Product",
-          "schema:WebAPI",
-          "schema:Dataset",
-          "schema:DigitalDocument",
-          "schema:Collection",
-          "schema:ImageObject",
-          "schema:DataCatalog",
-          "schema:DefinedTermSet",
-          "schema:MediaObject"
-        ]
+        "type": "string"
       },
       "default": [
         "schema:Dataset"
@@ -94,7 +80,6 @@
     "schema:additionalType": {
       "description": "identifiers for datatypes from other vocabularies (not schema.org) that apply to this metadata.",
       "type": "array",
-      "minItems": 0,
       "items": {
         "$ref": "#/$defs/cdifConceptOrTermOrString"
       }
@@ -131,16 +116,17 @@
     },
     "schema:dateModified": {
       "type": "string",
-      "description": "ISO8601 formatted date (and optional time if relevant) when Dataset was last updated"
+      "description": "ISO 8601 date (and optional time if relevant) when the Dataset was last updated; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
     },
     "schema:datePublished": {
       "type": "string",
-      "description": "ISO8601 formatted date (and optional time if relevant) when Dataset was made public."
+      "description": "ISO 8601 date (and optional time if relevant) when the Dataset was made public; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
     },
     "schema:conditionsOfAccess": {
       "description": "text statement of conditions for use and access; if an online resource documents the restrictions or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL). ",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -159,7 +145,6 @@
     "schema:license": {
       "description": "legal statement of conditions for use and access; recommend using schema:CreativeWork to provide a label (name) for the license, and an identifier. Sources of license identifiers: https://opensource.org/licenses/, https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided, it should be an identifier for the license, ideally a resolvable URI",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -167,7 +152,7 @@
           },
           {
             "$ref": "#/$defs/ObjectReference",
-            "description": "a reference to a license defintion"
+            "description": "a reference to a license definition"
           },
           {
             "$ref": "#/$defs/Reference"
@@ -186,7 +171,7 @@
       "items": {
         "anyOf": [
           {
-            "description": "schema to document file-based access to a resoruce via URL, based on schema.org/DataDownload",
+            "description": "schema to document file-based access to a resource via URL, based on schema.org/DataDownload",
             "type": "object",
             "properties": {
               "@id": {
@@ -370,7 +355,7 @@
             ]
           },
           {
-            "title": "Direct data access to a resource via web servcie",
+            "title": "Direct data access to a resource via web service",
             "description": "use schema.org Action to document url or url template and parameters to request data through a web accessible location. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source data, request particular output formats or other aspects of data.",
             "type": "object",
             "properties": {
@@ -397,7 +382,7 @@
               },
               "schema:termsOfService": {
                 "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-                "oneOf": [
+                "anyOf": [
                   {
                     "type": "string",
                     "default": "not specified"
@@ -409,7 +394,7 @@
               },
               "schema:documentation": {
                 "description": "a document that provides a machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata.",
-                "oneOf": [
+                "anyOf": [
                   {
                     "type": "string"
                   },
@@ -625,6 +610,7 @@
               }
             },
             "required": [
+              "@type",
               "schema:serviceType",
               "schema:potentialAction",
               "schema:termsOfService"
@@ -655,8 +641,7 @@
           },
           "schema:linkRelationship": {
             "$ref": "#/$defs/cdifConceptOrTermOrString",
-            "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-            "default": "missing"
+            "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
           },
           "schema:target": {
             "type": "object",
@@ -698,7 +683,6 @@
     "schema:publishingPrinciples": {
       "description": "FDOF digitalObjectMutability, RDA digitalObjectPolicy, FDOF PersistencyPolicy. Policies related to maintenance, update, expected time to live. If an online resource documents the policies or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL).",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -722,12 +706,41 @@
       }
     },
     "schema:creator": {
-      "description": "author or orginator of intellectual content of dataset. Uset the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.",
-      "type": "object",
-      "properties": {
-        "@list": {
+      "description": "Author or originator of the intellectual content of the dataset: one or more agents, each a Person, an Organization or an @id reference. Either a JSON-LD @list object holding the agents (use it when author order matters, since a plain JSON array is unordered in RDF) or a plain array of agents. A single agent is still written as an array of one. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "@list": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "One creator of the dataset.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ObjectReference",
+                    "description": "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
+                  },
+                  {
+                    "$ref": "#/$defs/Person"
+                  },
+                  {
+                    "$ref": "#/$defs/Organization"
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "@list"
+          ],
+          "additionalProperties": false
+        },
+        {
           "type": "array",
+          "minItems": 1,
           "items": {
+            "description": "One creator of the dataset.",
             "anyOf": [
               {
                 "$ref": "#/$defs/ObjectReference",
@@ -742,7 +755,7 @@
             ]
           }
         }
-      }
+      ]
     },
     "schema:contributor": {
       "description": "other parties who played a role in production of dataset",
@@ -1000,7 +1013,7 @@
         },
         "schema:additionalType": {
           "type": "array",
-          "description": "additional type assertions for the catalog record node. dcat:CatalogRecord is required.",
+          "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added.",
           "items": {
             "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
@@ -1070,9 +1083,9 @@
           ]
         },
         "schema:sdDatePublished": {
-          "description": "date of most recent update to the metadata content",
+          "description": "ISO 8601 date of the most recent update to the metadata content; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
           "type": "string",
-          "format": "date"
+          "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
         },
         "schema:includedInDataCatalog": {
           "type": "object",
@@ -1158,8 +1171,7 @@
             "description": "string label associated with the variable in the dataset serialization"
           },
           "schema:description": {
-            "type": "string",
-            "default": "missing"
+            "type": "string"
           },
           "schema:alternateName": {
             "type": "array",
@@ -1563,7 +1575,7 @@
                   "schema"
                 ],
                 "additionalProperties": true,
-                "description": "Must exactly match the specified @context object."
+                "description": "Optional. If given, must bind time to http://www.w3.org/2006/time# and schema to http://schema.org/; other prefixes may also be declared."
               },
               "@type": {
                 "default": [
@@ -2209,22 +2221,18 @@
           ],
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "schema:Organization",
-                  "schema:FundingAgency",
-                  "schema:Consortium",
-                  "schema:Corporation",
-                  "schema:EducationalOrganization",
-                  "schema:FundingScheme",
-                  "schema:GovernmentOrganization",
-                  "schema:NGO",
-                  "schema:Project",
-                  "schema:ResearchOrganization"
-                ]
-              }
+            "type": "string",
+            "enum": [
+              "schema:Organization",
+              "schema:FundingAgency",
+              "schema:Consortium",
+              "schema:Corporation",
+              "schema:EducationalOrganization",
+              "schema:FundingScheme",
+              "schema:GovernmentOrganization",
+              "schema:NGO",
+              "schema:Project",
+              "schema:ResearchOrganization"
             ]
           },
           "contains": {
@@ -2312,43 +2320,15 @@
       "type": "object",
       "properties": {
         "@context": {
-          "description": "JSON-LD context declaring the skos namespace prefix. May be a single object or an array of strings and objects.",
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "skos": {
-                  "const": "http://www.w3.org/2004/02/skos/core#"
-                }
-              },
-              "required": [
-                "skos"
-              ]
-            },
-            {
-              "type": "array",
-              "items": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "object"
-                  }
-                ]
-              },
-              "contains": {
-                "type": "object",
-                "properties": {
-                  "skos": {
-                    "const": "http://www.w3.org/2004/02/skos/core#"
-                  }
-                },
-                "required": [
-                  "skos"
-                ]
-              }
+          "description": "JSON-LD context (an object) declaring the skos namespace prefix.",
+          "type": "object",
+          "properties": {
+            "skos": {
+              "const": "http://www.w3.org/2004/02/skos/core#"
             }
+          },
+          "required": [
+            "skos"
           ]
         },
         "@id": {
@@ -2796,7 +2776,7 @@
             },
             "time:hasTRS": {
               "type": "string",
-              "description": "identifier for a temporal reference system; default is million years before prsent as a decimal number",
+              "description": "identifier for a temporal reference system; default is million years before present as a decimal number",
               "default": "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime"
             },
             "time:numericPosition": {
@@ -2852,13 +2832,15 @@
         },
         "@language": {
           "type": "string",
-          "description": "BCP 47 language tag (e.g. en, fr, de)."
+          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
         }
       },
       "required": [
         "@value",
         "@language"
-      ]
+      ],
+      "additionalProperties": false
     }
   }
 }

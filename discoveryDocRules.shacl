@@ -235,7 +235,7 @@ cdifd:CDIFDatasetRecommendedShape a sh:NodeShape ;
               MINUS {
                 ?this schema:about ?x .
                 ?this schema:additionalType ?at .
-                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> || STR(?at) = "dcat:CatalogRecord" )
+                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
               }
             }
           """ ] .
@@ -305,7 +305,7 @@ cdifd:CDIFDiscoveryConformsToShape a sh:NodeShape ;
     			?subject schema:subjectOf ?this .
     			?subject a schema:Dataset .
     			?this schema:additionalType ?at .
-    			FILTER( ?at = dcat:CatalogRecord || STR(?at) = "dcat:CatalogRecord" )
+    			FILTER( ?at = dcat:CatalogRecord )
     		}
     	""" ] .
 
@@ -564,6 +564,13 @@ cdifd:agentInRoleDefinedTermShape a sh:NodeShape ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:termLabelProperty ] ) ;
     sh:targetClass schema:DefinedTerm .
 
+cdifd:catalogRecordTypeLiteralShape a sh:NodeShape ;
+    sh:property [ sh:message "schema:additionalType gives dcat:CatalogRecord as a string; write it as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
+            sh:not [ sh:hasValue "dcat:CatalogRecord" ] ;
+            sh:path schema:additionalType ;
+            sh:severity sh:Violation ] ;
+    sh:targetSubjectsOf schema:additionalType .
+
 cdifd:derivedFromProperty a sh:NodeShape ;
     sh:message "PROV:derivedFrom must have a string value, a CreativeWork citing a source or an @id reference to a source." ;
     sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ;
@@ -808,17 +815,17 @@ cdifd:creatorProperty a sh:PropertyShape ;
 
 cdifd:dateModifiedProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
-    sh:message "Date of most recent update to resource content is required, using ISO8601 format with at least a year and a month." ;
+    sh:message "Date of most recent update to resource content is required, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
     sh:minCount 1 ;
     sh:path schema:dateModified ;
-    sh:pattern "^[1-2][0-9]{3}-([0][1-9]|[1][0-2])(-([0-2][0-9]|[3][0-1])(T([0-1][0-9]|[2][0-3])(:[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?)?$" .
+    sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" .
 
 cdifd:datePublishedProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
-    sh:message "Please provide a publication or release date, using ISO8601 format with at least a year and a month." ;
+    sh:message "Please provide a publication or release date, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
     sh:minCount 1 ;
     sh:path schema:datePublished ;
-    sh:pattern "^[1-2][0-9]{3}-([0][1-9]|[1][0-2])(-([0-2][0-9]|[3][0-1])(T([0-1][0-9]|[2][0-3])(:[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?)?$" ;
+    sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" ;
     sh:severity sh:Info .
 
 cdifd:descriptionProperty a sh:PropertyShape ;
