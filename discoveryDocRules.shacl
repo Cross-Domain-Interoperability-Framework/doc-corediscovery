@@ -150,7 +150,9 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
     sh:message "A Dataset must have an @id that is a URI (IRI)" ;
     sh:nodeKind sh:IRI ;
     sh:property cdifd:accessProperty,
+        cdifd:creatorListMemberProperty,
         cdifd:creatorProperty,
+        cdifd:creatorValueProperty,
         cdifd:dateModifiedProperty,
         cdifd:descriptionProperty,
         cdifd:keywordsProperty,
@@ -262,10 +264,16 @@ cdifd:CDIFDefinedTermShape a sh:NodeShape ;
             sh:path schema:inDefinedTermSet ;
             sh:severity sh:Info ],
         [ sh:datatype xsd:string ;
-            sh:message "termCode is a short code or notation for the term within its vocabulary (analogous to skos:notation)" ;
+            sh:message "schema:termCode (a short code or notation for the term within its vocabulary, analogous to skos:notation), if given, must be a string." ;
             sh:minCount 0 ;
             sh:path schema:termCode ;
-            sh:severity sh:Info ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "schema:name (label) of a DefinedTerm, if given, must be a string." ;
+            sh:path schema:name ],
+        [ sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ] ) ;
+            sh:path schema:identifier ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
       PREFIX schema: <http://schema.org/>
@@ -336,7 +344,13 @@ cdifd:CDIFIdentifierShape a sh:NodeShape ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
                         sh:minLength 5 ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path schema:propertyID ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "identifier rules. schema:value of an identifier, if given, must be a string." ;
+            sh:path schema:value ],
+        [ sh:datatype xsd:string ;
+            sh:message "identifier rules. schema:url of an identifier, if given, must be a string." ;
+            sh:path schema:url ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
       PREFIX schema: <http://schema.org/>
@@ -395,6 +409,10 @@ cdifd:CDIFLinkRoleShape a sh:NodeShape ;
             sh:path schema:target ;
             sh:severity sh:Warning ],
         [ a sh:PropertyShape ;
+            sh:class schema:EntryPoint ;
+            sh:message "The schema:target of a schema:LinkRole must be a schema:EntryPoint." ;
+            sh:path schema:target ],
+        [ a sh:PropertyShape ;
             sh:message "A schema:LinkRole should carry a schema:linkRelationship saying how the target relates to the subject." ;
             sh:minCount 1 ;
             sh:path schema:linkRelationship ;
@@ -407,6 +425,9 @@ cdifd:CDIFOrganizationShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name of an Organization, if given, must be a string." ;
+            sh:path schema:name ] ;
     sh:targetClass schema:Organization .
 
 cdifd:CDIFPersonShape a sh:NodeShape ;
@@ -415,7 +436,10 @@ cdifd:CDIFPersonShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:personNameProperty ] ) ;
-    sh:property cdifd:affiliationProperty,
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name of a Person, if given, must be a string." ;
+            sh:path schema:name ],
+        cdifd:affiliationProperty,
         cdifd:contactPointProperty ;
     sh:targetClass schema:Person .
 
@@ -476,12 +500,15 @@ cdifd:CDIFVariableMeasuredShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
-        [ sh:datatype xsd:string ;
-            sh:message "a variableMeasured should have a text description explaining the variable" ;
+        [ sh:message "a variableMeasured should have a text description explaining the variable" ;
             sh:minCount 1 ;
             sh:minLength 10 ;
             sh:path schema:description ;
             sh:severity sh:Info ],
+        [ sh:datatype xsd:string ;
+            sh:message "schema:description of a variableMeasured, if given, must be a string." ;
+            sh:path schema:description ;
+            sh:severity sh:Warning ],
         [ sh:message "measurementTechnique describes how the variable values were determined" ;
             sh:minCount 0 ;
             sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] ) ;
@@ -571,6 +598,15 @@ cdifd:catalogRecordTypeLiteralShape a sh:NodeShape ;
             sh:severity sh:Violation ] ;
     sh:targetSubjectsOf schema:additionalType .
 
+cdifd:definedTermValueShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name (label) of a DefinedTerm, if given, must be a string." ;
+            sh:path schema:name ],
+        [ sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ] ) ;
+            sh:path schema:identifier ] ;
+    sh:targetClass schema:DefinedTerm .
+
 cdifd:derivedFromProperty a sh:NodeShape ;
     sh:message "PROV:derivedFrom must have a string value, a CreativeWork citing a source or an @id reference to a source." ;
     sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ;
@@ -598,6 +634,12 @@ cdifd:fundingShape a sh:NodeShape ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:grantNameProperty ] [ sh:property [ sh:datatype xsd:string ;
                         sh:minCount 1 ;
                         sh:path schema:description ] ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name (title) of a schema:MonetaryGrant, if given, must be a string." ;
+            sh:path schema:name ],
+        [ sh:datatype xsd:string ;
+            sh:message "schema:description of a schema:MonetaryGrant, if given, must be a string." ;
+            sh:path schema:description ] ;
     sh:targetClass schema:MonetaryGrant .
 
 cdifd:generatedByNode a sh:NodeShape ;
@@ -740,7 +782,10 @@ cdifd:webAPINode a sh:NodeShape ;
 <https://cdif.org/validation/0.1/skos#ConceptShape> a sh:NodeShape ;
     sh:message "A SKOS Concept must have at least a prefLabel." ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property <https://cdif.org/validation/0.1/skos#conceptPrefLabelProperty> ;
+    sh:property [ sh:message "A skos:prefLabel must be a string or a language-tagged string." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path skos:prefLabel ],
+        <https://cdif.org/validation/0.1/skos#conceptPrefLabelProperty> ;
     sh:targetClass skos:Concept .
 
 <https://cdif.org/validation/0.1/skos#conceptBroaderNotSelfShape> a sh:NodeShape ;
@@ -807,11 +852,22 @@ cdifd:contributorProperty a sh:PropertyShape ;
     sh:path schema:contributor ;
     sh:severity sh:Info .
 
+cdifd:creatorListMemberProperty a sh:PropertyShape ;
+    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
+    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
+
 cdifd:creatorProperty a sh:PropertyShape ;
     sh:message "At least one creator (author/originator) is recommended" ;
     sh:minCount 1 ;
     sh:path schema:creator ;
     sh:severity sh:Warning .
+
+cdifd:creatorValueProperty a sh:PropertyShape ;
+    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
+                        sh:path rdf:first ] ] ) ;
+    sh:path schema:creator .
 
 cdifd:dateModifiedProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
