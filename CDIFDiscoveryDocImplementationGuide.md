@@ -75,6 +75,9 @@ A resource declares conformand to the CDIF Discovery document specification when
   ]
 }
 ```
+
+A record conforming to several profiles lists every profile IRI in `dcterms:conformsTo`.
+
 The document must  implement all the required core requirements, and use all optional properties as specified in the core and discovery profile schema.
 
 `schema:subjectOf` is required, and its `dcterms:conformsTo` must include both `https://w3id.org/cdif/core/2.0` (pinned by cdifCore) and `https://w3id.org/cdif/discovery/2.0` (pinned by cdifDiscovery). A record is validated against this composite (cdifCore + cdifDiscovery), so a catalog record declaring only one of the two fails validation.
@@ -153,6 +156,8 @@ Incorrect (SHACL will flag):
 [^ Back to TOC](#table-of-contents)
 
 Any property with a 1..\* or 0..\* cardinality has values that are always implemented as arrays. This makes client processing easier because tests for single or array values are not necessary. If a property is 'repeatable', then assume the implementation is an array (JSON list).
+
+The self-contained [Codelist](https://github.com/Cross-Domain-Interoperability-Framework/profile-codelist) and [Concept Scheme](https://github.com/Cross-Domain-Interoperability-Framework/profile-conceptscheme) modules are an exception: they follow SKOS practice, in which some properties accept either a single value or an array, and which form each property takes is set per property, as stated in each profile's implementation guide.
 
 ## Categorical Values
 
