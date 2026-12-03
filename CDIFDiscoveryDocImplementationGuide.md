@@ -65,10 +65,13 @@ A resource declares conformand to the CDIF Discovery document specification when
 
 ```json
 "schema:subjectOf": {
-  "@type": ["schema:CreativeWork", "dcat:CatalogRecord"],
+  "@id": "https://example.org/metadata/record-1",
+  "@type": ["schema:Dataset"],
+  "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+  "schema:about": {"@id": "https://example.org/dataset/1"},
   "dcterms:conformsTo": [
-    "https://w3id.org/cdif/core/2.0",
-    "https://w3id.org/cdif/discovery/2.0"
+    {"@id": "https://w3id.org/cdif/core/2.0"},
+    {"@id": "https://w3id.org/cdif/discovery/2.0"}
   ]
 }
 ```
@@ -183,28 +186,31 @@ Example instance with dcat catalog record content (mapped to schema.org properti
 
 ```json
 {
-  "@context": [
-    "https://schema.org",
-    {
-      "dcterms": "http://purl.org/dc/terms/",
-      "ex": "https://example.com/99152/"
-    }
-  ],
+  "@context": {
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "ex": "https://example.com/99152/"
+  },
   "@id": "ex:URIforNode1",
-  "@type": "appropriate schema.org type",
-  "identifier": "ex:URIforDescribedResource",
-  "name": "unique title for the resource",
-  "description": "Description of the resource",
-  "subjectOf": {
+  "@type": ["schema:Dataset"],
+  "schema:identifier": "ex:URIforDescribedResource",
+  "schema:name": "unique title for the resource",
+  "schema:description": "Description of the resource",
+  "schema:dateModified": "2017-05-23",
+  "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+  "schema:url": "https://example.com/99152/landing-page",
+  "schema:subjectOf": {
     "@id": "ex:URIforNode2",
-    "@type": "Dataset",
-    "additionalType": "dcat:CatalogRecord",
-    "sdDatePublished": "2017-05-23",
-    "about": {"@id": "ex:URIforNode1"},
-    "description": "metadata about documentation for ex:URIforDescribedResource",
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{ "@id": "dcat:CatalogRecord" }],
+    "schema:sdDatePublished": "2017-05-23",
+    "schema:about": { "@id": "ex:URIforNode1" },
+    "schema:description": "metadata about documentation for ex:URIforDescribedResource",
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/discovery/2.0"}
+      { "@id": "https://w3id.org/cdif/core/2.0" },
+      { "@id": "https://w3id.org/cdif/discovery/2.0" }
     ]
   }
 }
