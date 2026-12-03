@@ -436,9 +436,7 @@
           "sf:Polygon"
         ],
         "geosparql:asWKT": {
-          "@type": [
-            "geosparql:wktLiteral"
-          ],
+          "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
         },
         "geosparql:crs": {
@@ -518,15 +516,7 @@
         "dqv:QualityMeasurement"
       ],
       "dqv:isMeasurementOf": "Completeness",
-      "dqv:value": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "Complete",
-        "schema:identifier": "https://example.org/completeness-vocab/COMPLETE",
-        "schema:inDefinedTermSet": "https://example.org/completeness-vocab",
-        "schema:termCode": "COMPLETE"
-      }
+      "dqv:value": "Complete"
     }
   ],
   "prov:wasGeneratedBy": [
