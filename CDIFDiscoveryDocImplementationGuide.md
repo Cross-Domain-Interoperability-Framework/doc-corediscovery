@@ -116,16 +116,11 @@ Is the correct syntax to implemenat an object reference. Throughout this documen
 
 [^ Back to TOC](#table-of-contents)
 
-Building on the object-reference convention above, CDIF profiles enforce a JSON-LD semantic-clarity rule for two schema.org properties whose values often name external concepts: `schema:propertyID` and `schema:additionalType`. If the value's lexical form matches a URI or CURIE (`scheme:localname`, e.g. `wd:Q3099911`, `dcat:CatalogRecord`, `https://orcid.org/0000-...`), it MUST be serialized as an IRI reference — `{"@id": "..."}` — not as a bare string literal. A URI-shape string serialized as a literal does not participate in RDF entailment as a resource reference, which defeats the interoperability the URI was intended to provide.
+Building on the object-reference convention above, CDIF profiles set a JSON-LD semantic-clarity rule for two schema.org properties whose values often name external concepts: `schema:propertyID` and `schema:additionalType`. If the value's lexical form matches a URI or CURIE (`scheme:localname`, e.g. `wd:Q3099911`, `dcat:CatalogRecord`, `https://orcid.org/0000-...`), it MUST be serialized as an IRI reference — `{"@id": "..."}` — not as a bare string literal. A URI-shape string serialized as a literal does not participate in RDF entailment as a resource reference, which defeats the interoperability the URI was intended to provide.
 
-Free-label strings (`"temperature"`, `"MaterialSample"`) remain valid as string values. `schema:DefinedTerm` objects (with or without an explicit `@type: schema:DefinedTerm`) also satisfy the rule.
+Free-label strings (`"temperature"`, `"MaterialSample"`) remain valid as string values. `schema:DefinedTerm` objects also satisfy the rule.
 
-The rule is enforced by two SHACL shapes in the aggregated `*Rules.shacl`:
-
-- `cdifd:PropertyIDUriShouldBeIRIShape` — targets objects of `schema:propertyID`.
-- `cdifd:AdditionalTypeUriShouldBeIRIShape` — targets objects of `schema:additionalType`.
-
-Both fire at `sh:Violation` severity when a URI-shape string literal appears; documents that fail either shape are not conformant.
+This profile's SHACL rules (`discoveryDocRules.shacl`) do not check this rule in general; that check ships with the manifest, provenance and XAS rules. The one case checked here is `cdifd:catalogRecordTypeLiteralShape`, which reports a `sh:Violation` when `schema:additionalType` carries the plain string `"dcat:CatalogRecord"`.
 
 Correct:
 
@@ -139,7 +134,7 @@ Correct:
 ]
 ```
 
-Incorrect (SHACL will flag):
+Incorrect (of these, this profile's SHACL flags only the `"dcat:CatalogRecord"` string):
 
 ```json
 "schema:additionalType": ["dcat:CatalogRecord"],
