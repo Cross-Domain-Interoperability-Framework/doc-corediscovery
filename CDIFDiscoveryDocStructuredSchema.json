@@ -641,6 +641,7 @@
                     }
                   },
                   "required": [
+                    "@type",
                     "schema:name",
                     "schema:target"
                   ]
@@ -1509,6 +1510,9 @@
             ]
           }
         },
+        "required": [
+          "@type"
+        ],
         "anyOf": [
           {
             "required": [
