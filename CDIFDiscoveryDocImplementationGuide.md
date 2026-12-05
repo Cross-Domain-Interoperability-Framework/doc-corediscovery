@@ -316,11 +316,11 @@ This profile applies to description of resources that can be described using the
 |`schema:publishingPrinciples`|Optional, Repeatable|string, [object reference](#object-reference), or [LabeledLink](#labeled-link)|
 |`schema:keywords`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept|
 |`schema:creator`|Optional, Repeatable|List of [object reference](#object-reference), [Person](#person), or [Organization](#organization)|
-|`schema:contributor`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
+|`schema:contributor`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), [Organization](#organization), or [Contributor](#contributor) (`schema:Role`)|
 |`schema:publisher`|Optional|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
 |`schema:provider`|Optional, Repeatable|[object reference](#object-reference), [Person](#person), or [Organization](#organization)|
 |`schema:funding`|Optional, Repeatable|[MonetaryGrant](#monetarygrant)|
-|`prov:wasGeneratedBy`|Optional, Repeatable|prov:Activity/prov:used|
+|`prov:wasGeneratedBy`|Optional, Repeatable|prov:Activity whose `prov:used` items are strings or [object reference](#object-reference)s|
 |`prov:wasDerivedFrom`|Optional, Repeatable|string, [object reference](#object-reference), [LabeledLink](#labeled-link)|
 |`schema:measurementTechnique`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept (inline, with skos:prefLabel, skos:definition and skos:inScheme)|
 |`schema:variableMeasured`|Optional, Repeatable|[PropertyValue-(variableMeasured)](#propertyvalue-variablemeasured), typed schema:PropertyValue or schema:PropertyValueSpecification|
@@ -461,8 +461,21 @@ The embedded catalog record's `dcterms:conformsTo` MUST list **both** `https://w
 ### schema:contributor
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** [object reference](#object-reference), [Person](#person), or [Organization](#organization)
-* **Description:** Other parties who played a role in production of dataset
+* **Content:** [object reference](#object-reference), [Person](#person), [Organization](#organization), or [Contributor](#contributor) (`schema:Role`)
+* **Description:** Other parties who played a role in production of dataset. When the contributor's role can be stated, use a [Contributor](#contributor) `schema:Role`: it names the role in `schema:roleName` and holds the person or organization in its own `schema:contributor`. Give a bare Person, Organization or object reference only when no role is known.
+
+```json
+"schema:contributor": [
+  {
+    "@type": ["schema:Role"],
+    "schema:roleName": "data curator",
+    "schema:contributor": {
+      "@type": ["schema:Person"],
+      "schema:name": "Ana Example"
+    }
+  }
+]
+```
 
 ### schema:publisher
 
@@ -482,17 +495,29 @@ The embedded catalog record's `dcterms:conformsTo` MUST list **both** `https://w
 * **Content:** [MonetaryGrant](#monetarygrant)
 * **Description:** Acknowledgement for sources of financial or other material resources important for the creation of the described resource. Allows identification of specific funding instruments (grants, contracts, scholarships...) or institutions providing resources.
 
-### prov: wasGeneratedBy
+### prov:wasGeneratedBy
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** prov:Activity/prov:used
-* **Description:** For Discovery profile provide brief information about instruments, software or experimental protocols used, using the value of prov:used either a string or [object reference](#object-reference).
+* **Content:** prov:Activity whose `prov:used` items are strings or [object reference](#object-reference)s
+* **Description:** Brief information about instruments, software or experimental protocols used. In CDIF Core each item is a minimal `prov:Activity`: its `@type` must include `prov:Activity`, and the only other property Core describes is `prov:used`, whose values are strings (an IRI or a free-text name) or object references. A fuller description of the activity, with agents, instruments, methods, times and chaining, is defined in the [CDIF Provenance profile](https://github.com/Cross-Domain-Interoperability-Framework/profile-provenance-draft/blob/main/CDIFProvenanceImplementationGuide.md#provwasgeneratedby).
 
-### prov: wasDerivedFrom
+```json
+"prov:wasGeneratedBy": [
+  {
+    "@type": ["prov:Activity"],
+    "prov:used": [
+      "Malvern Mastersizer 3000 laser diffraction analyser",
+      {"@id": "https://example.org/protocols/grain-size-v2"}
+    ]
+  }
+]
+```
+
+### prov:wasDerivedFrom
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string, [object reference](#object-reference), [LabeledLink](#labeled-link)
-* **Description:** Brief information about sources of data used in aggregate datasets. String bibliographic citations, URIs as object references, or LabeledLink, implemented as schema:CreativeWork, to provide a title, description and URL.
+* **Description:** Brief information about sources of data used in aggregate datasets. In CDIF Core a string, such as a bibliographic citation, or an object reference to the source is expected; a LabeledLink, implemented as schema:CreativeWork, is also accepted when a title, description and URL should be given.
 
 **Properties added on Dataset in Discovery Profile** <a id="properties-added-on-dataset-in-discovery-profile"></a>
 
