@@ -111,7 +111,7 @@
       "description": "identifiers for datatypes from other vocabularies (not schema.org) that apply to this metadata.",
       "type": "array",
       "items": {
-        "$ref": "#/$defs/cdifConceptOrTermOrString"
+        "$ref": "#/$defs/additionalTypeValue"
       }
     },
     "schema:sameAs": {
@@ -240,7 +240,7 @@
                 "type": "array",
                 "description": "Domain-specific type classification for this distribution: what KIND of thing the file is, beyond its MIME type. schema:encodingFormat says how to parse the bytes; this says what they are. A plain string is accepted, but a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary, so the vocabulary travels with the data rather than being asserted only in a profile.",
                 "items": {
-                  "$ref": "#/$defs/cdifConceptOrTermOrString"
+                  "$ref": "#/$defs/additionalTypeValue"
                 }
               },
               "schema:contentSize": {
@@ -1069,7 +1069,7 @@
           "type": "array",
           "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added.",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           },
           "contains": {
             "type": "object",
@@ -1328,7 +1328,7 @@
             "description": "Domain-specific type classifications for this place (e.g. facility type,laboratory classification, feature type).",
             "type": "array",
             "items": {
-              "$ref": "#/$defs/cdifConceptOrTermOrString"
+              "$ref": "#/$defs/additionalTypeValue"
             }
           },
           "schema:name": {
@@ -2301,7 +2301,7 @@
         "schema:additionalType": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:name": {
@@ -2368,6 +2368,33 @@
             {
               "required": [
                 "schema:identifier"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "additionalTypeValue": {
+      "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/ObjectReference"
+        },
+        {
+          "$ref": "#/$defs/DefinedTerm"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "object",
+              "required": [
+                "@id"
               ]
             }
           ]
