@@ -1329,25 +1329,18 @@ The value of a [Place](#place)'s `geosparql:hasGeometry`: a single object (not a
 |-|-|-|
 |`geosparql:asWKT`|**Required**|typed string -- a single object {\"@type\": \"geosparql:wktLiteral\", \"@value\": string}|
 |`@type`|Optional, Repeatable|string:uri|
-|`geosparql:crs`|Optional|[object reference](#object-reference)|
 
 ### @type
 
 * **Cardinality:** Optional, Repeatable
 * **Content:** string:uri
-* **Description:** should be an sf: simple feature geometry type (http://www.opengis.net/ont/sf#), e.g. sf:Point, sf:Polygon. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl
+* **Description:** should be one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: is http://www.opengis.net/ont/sf#). SHACL reports a Warning when the type is missing or is anything else. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl
 
 ### geosparql:asWKT
 
 * **Cardinality:** Required
 * **Content:** typed string -- a single object {\"@type\": \"geosparql:wktLiteral\", \"@value\": string}
-* **Description:** geosparql specifies that a well known text (WKT) geometry object has an \@value that is a WKT string (e.g. \'POINT(-76 -18)\'), and an \@type \"geosparql:wktLiteral\". Give \@type as a single string; the array form is deprecated (invalid JSON-LD).
-
-### geosparql:crs
-
-* **Cardinality:** Optional
-* **Content:** [object reference](#object-reference)
-* **Description:** specify the coordinate reference system for the coordinate numbers in the WKT location description.
+* **Description:** geosparql specifies that a well known text (WKT) geometry object has an \@value that is a WKT string (e.g. \'POINT(-76 -18)\'), and an \@type \"geosparql:wktLiteral\". Give \@type as a single string; the array form is deprecated (invalid JSON-LD). The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. `<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)`.
 
 ## time:Proper Interval
 
