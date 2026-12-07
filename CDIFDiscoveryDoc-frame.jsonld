@@ -1,5 +1,6 @@
 {
     "@context": {
+        "cdif": "https://w3id.org/cdif/",
         "schema": "http://schema.org/",
         "dcterms": "http://purl.org/dc/terms/",
         "dcat": "http://www.w3.org/ns/dcat#",
@@ -116,18 +117,18 @@
         "dcterms:conformsTo": {
             "@embed": "@always"
         },
-        "cdi:characterSet": {},
+        "cdif:characterSet": {},
         "cdi:fileSize": {},
         "cdi:fileSizeUofM": {},
-        "cdi:arrayBase": {},
+        "cdif:arrayBase": {},
         "csvw:commentPrefix": {},
         "csvw:delimiter": {},
-        "cdi:escapeCharacter": {},
+        "cdif:escapeCharacter": {},
         "csvw:header": {},
-        "cdi:headerIsCaseSensitive": {},
+        "cdif:headerIsCaseSensitive": {},
         "csvw:headerRowCount": {},
-        "cdi:isDelimited": {},
-        "cdi:isFixedWidth": {},
+        "cdif:isDelimited": {},
+        "cdif:isFixedWidth": {},
         "csvw:lineTerminators": {},
         "csvw:quoteChar": {},
         "csvw:skipBlankRows": {},
@@ -136,25 +137,25 @@
         "csvw:skipRows": {},
         "csvw:tableDirection": {},
         "csvw:textDirection": {},
-        "cdi:treatConsecutiveDelimitersAsOne": {},
+        "cdif:treatConsecutiveDelimitersAsOne": {},
         "csvw:trim": {},
-        "cdi:hasPhysicalMapping": {
+        "cdif:hasPhysicalMapping": {
             "@embed": "@always",
-            "cdi:decimalPositions": {},
-            "cdi:defaultValue": {},
+            "cdif:decimalPositions": {},
+            "cdif:defaultValue": {},
             "cdi:format": {},
-            "cdi:isRequired": {},
-            "cdi:maximumLength": {},
-            "cdi:minimumLength": {},
-            "cdi:nullSequence": {},
-            "cdi:physicalDataType": {},
-            "cdi:scale": {},
+            "cdif:isRequired": {},
+            "cdif:maximumLength": {},
+            "cdif:minimumLength": {},
+            "cdif:nullSequence": {},
+            "cdif:physicalDataType": {},
+            "cdif:scale": {},
             "cdi:index": {},
-            "cdi:locator": {},
-            "cdi:defaultDecimalSeparator": {},
+            "cdif:locator": {},
+            "cdif:defaultDecimalSeparator": {},
             "cdi:defaultDigitalGroupSeparator": {},
             "cdi:displayLabel": {},
-            "cdi:length": {},
+            "cdif:length": {},
             "cdi:formats_InstanceVariable": {
                 "@embed": "@always"
             }
@@ -181,7 +182,7 @@
             "cdi:fileSizeUofM": {},
             "spdx:checksum": {"@embed": "@always"},
             "dcterms:conformsTo": {"@embed": "@always"},
-            "cdi:hasPhysicalMapping": {
+            "cdif:hasPhysicalMapping": {
                 "@embed": "@always",
                 "cdi:formats_InstanceVariable": {"@embed": "@always"}
             }
@@ -203,15 +204,15 @@
         "schema:minValue": {},
         "schema:maxValue": {},
         "schema:url": {},
-        "cdi:identifier": {},
+        "cdif:identifier": {},
         "cdi:name": {},
         "cdi:displayLabel": {},
-        "cdi:intendedDataType": {},
-        "cdi:physicalDataType": {},
+        "cdif:hasIntendedDataType": {},
+        "cdif:physicalDataType": {},
         "cdi:role": {},
-        "cdi:qualifies": {"@embed": "@always"},
-        "cdi:describedUnitOfMeasure": {"@embed": "@always"},
-        "cdi:simpleUnitOfMeasure": {},
+        "cdif:qualifies": {"@embed": "@always"},
+        "cdif:describedUnitOfMeasure": {"@embed": "@always"},
+        "cdif:simpleUnitOfMeasure": {},
         "cdi:uses": {"@embed": "@always"}
     },
 
