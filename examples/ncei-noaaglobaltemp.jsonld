@@ -72,7 +72,7 @@
       "schema:PropertyValue"
     ],
     "schema:name": "DOI: 10.25921/9qth-2p70",
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:url": "https://doi.org/10.25921/9qth-2p70",
     "schema:value": "doi:10.25921/9qth-2p70"
   },

@@ -10,8 +10,8 @@
     "schema:Dataset"
   ],
   "schema:additionalType": [
-    "geolink:Dataset",
-    "vivo:Dataset"
+    {"@id": "geolink:Dataset"},
+    {"@id": "vivo:Dataset"}
   ],
   "schema:alternateName": "CA10_DIABLO",
   "schema:citation": "PG&E Diablo Canyon Power Plant (DCPP): Diablo Canyon, CA Central Coast. Distributed by OpenTopography. https://doi.org/10.5069/G9P26W19 . Accessed: 2022-04-28",
@@ -39,7 +39,7 @@
     "@type": [
       "schema:PropertyValue"
     ],
-    "schema:propertyID": "https://portal.opentopography.org",
+    "schema:propertyID": {"@id": "https://portal.opentopography.org"},
     "schema:value": "OTLAS.022013.26910.2",
     "schema:url": "https://portal.opentopography.org/lidarDataset?opentopoID=OTLAS.022013.26910.2"
   },
@@ -53,10 +53,10 @@
         "schema:PropertyValue"
       ],
       "schema:additionalType": [
-        "datacite:Identifier",
-        "geolink:Identifier"
+        {"@id": "datacite:Identifier"},
+        {"@id": "geolink:Identifier"}
       ],
-      "schema:propertyID": "datacite:doi",
+      "schema:propertyID": {"@id": "datacite:doi"},
       "schema:url": "https://doi.org/10.5069/G9P26W19",
       "schema:value": "10.5069/G9P26W19"
     },
@@ -83,7 +83,7 @@
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "geolink:Organization"
+      {"@id": "geolink:Organization"}
     ],
     "award": "National Science Foundation under Award Numbers EAR-1948997, 1948994 & 1948857",
     "schema:email": "info@opentopography.org",

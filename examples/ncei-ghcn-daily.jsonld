@@ -171,7 +171,7 @@
       "schema:PropertyValue"
     ],
     "schema:name": "DOI: 10.7289/v5d21vhz",
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:url": "https://doi.org/10.7289/v5d21vhz",
     "schema:value": "doi:10.7289/v5d21vhz"
   },

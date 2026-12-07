@@ -10,8 +10,8 @@
     "schema:Dataset"
   ],
   "schema:additionalType": [
-    "http://schema.geolink.org/1.0/base/main#Dataset",
-    "http://vivoweb.org/ontology/core#Dataset"
+    {"@id": "http://schema.geolink.org/1.0/base/main#Dataset"},
+    {"@id": "http://vivoweb.org/ontology/core#Dataset"}
   ],
   "schema:name": "Processed ship-based Multibeam Sonar Data (version 2) acquired in the Pacific Ocean during the Thomas Washington expedition PASC03WT (1983)",
   "schema:citation": "GMRT, (2012), Processed ship-based Multibeam Sonar Data (version 2) acquired in the Pacific Ocean during the Thomas Washington expedition PASC03WT (1983). Interdisciplinary Earth Data Alliance (IEDA). doi:10.26022/IEDA/316815",
@@ -21,7 +21,7 @@
         "@type": [
           "schema:Person"
         ],
-        "schema:additionalType": "http://schema.geolink.org/1.0/base/main#Person",
+        "schema:additionalType": {"@id": "http://schema.geolink.org/1.0/base/main#Person"},
         "schema:name": "GMRT,",
         "schema:givenName": " ",
         "schema:familyName": "GMRT"
@@ -38,7 +38,7 @@
       "@type": [
         "schema:DataDownload"
       ],
-      "schema:additionalType": "http://www.w3.org/ns/dcat#distribution",
+      "schema:additionalType": {"@id": "http://www.w3.org/ns/dcat#distribution"},
       "schema:name": "DOI landing page",
       "schema:url": "http://dx.doi.org/10.26022/IEDA/316815",
       "schema:encodingFormat": [
@@ -50,7 +50,7 @@
       "@type": [
         "schema:DataDownload"
       ],
-      "schema:additionalType": "http://www.w3.org/ns/dcat#distribution",
+      "schema:additionalType": {"@id": "http://www.w3.org/ns/dcat#distribution"},
       "schema:name": "URL",
       "schema:url": "http://www.marine-geo.org/tools/search/Files.php?data_set_uid=16815",
       "schema:encodingFormat": [
@@ -65,10 +65,10 @@
       "schema:PropertyValue"
     ],
     "schema:additionalType": [
-      "http://schema.geolink.org/1.0/base/main#Identifier",
-      "http://purl.org/spar/datacite/Identifier"
+      {"@id": "http://schema.geolink.org/1.0/base/main#Identifier"},
+      {"@id": "http://purl.org/spar/datacite/Identifier"}
     ],
-    "schema:propertyID": "http://purl.org/spar/datacite/doi",
+    "schema:propertyID": {"@id": "http://purl.org/spar/datacite/doi"},
     "schema:url": "http://dx.doi.org/10.26022/IEDA/316815",
     "schema:value": "10.26022/IEDA/316815"
   },

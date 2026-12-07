@@ -44,7 +44,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "DOI: 10.1575/1912/bco-dmo.3773.1",
-      "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+      "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
       "schema:value": "doi:10.1575/1912/bco-dmo.3773.1",
       "schema:url": "https://doi.org/10.1575/1912/bco-dmo.3773.1"
     }
@@ -75,7 +75,7 @@
       "schema:PropertyValue"
     ],
     "schema:name": "DOI:",
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "",
     "schema:url": "https://doi.org/"
   },
@@ -111,7 +111,7 @@
         "@type": [
           "schema:PropertyValue"
         ],
-        "schema:propertyID": "http://dbpedia.org/resource/Spatial_reference_system",
+        "schema:propertyID": {"@id": "http://dbpedia.org/resource/Spatial_reference_system"},
         "schema:value": "http://www.w3.org/2003/01/geo/wgs84_pos#lat_long"
       },
       {
@@ -187,7 +187,7 @@
       ],
       "schema:name": "Latitude",
       "schema:propertyID": [
-        "https://vocab.nerc.ac.uk/collection/P01/current/ALATZZ01/"
+        {"@id": "https://vocab.nerc.ac.uk/collection/P01/current/ALATZZ01/"}
       ],
       "schema:url": "https://www.bco-dmo.org/dataset-parameter/849759",
       "schema:description": "Latitude where water samples were collected; north is positive. Latitude is a geographic coordinate which refers to the angle from a point on the Earth's surface to the equatorial plane",
@@ -199,7 +199,7 @@
       ],
       "schema:name": "NITRAT",
       "schema:propertyID": [
-        "http://vocab.nerc.ac.uk/collection/P01/current/MDMAP005/"
+        {"@id": "http://vocab.nerc.ac.uk/collection/P01/current/MDMAP005/"}
       ],
       "schema:url": "https://www.bco-dmo.org/parameter/1194",
       "schema:description": "Nitrate concentration per mass seawater",
@@ -211,7 +211,7 @@
       ],
       "schema:name": "NITRAT_FLAG_W",
       "schema:propertyID": [
-        "https://exchange-format.readthedocs.io/en/latest/quality.html#quality-codes"
+        {"@id": "https://exchange-format.readthedocs.io/en/latest/quality.html#quality-codes"}
       ],
       "schema:url": "https://www.bco-dmo.org/parameter/1144",
       "schema:description": "Nitrate quality flag; based on a PI established code; identifies a problem/quality issue with sample(s) from a given water bottle or single observation",

@@ -186,7 +186,7 @@
     "@type": [
       "schema:PropertyValue"
     ],
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:url": "https://doi.org/10.5683/SP2/TTJNIU",
     "schema:value": "10.5683/SP2/TTJNIU"
   }

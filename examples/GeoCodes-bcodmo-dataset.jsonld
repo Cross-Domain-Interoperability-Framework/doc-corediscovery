@@ -23,7 +23,7 @@
       "schema:PropertyValue"
     ],
     "@id": "https://doi.org/10.26008/1912/bco-dmo.875920.1",
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "doi:10.26008/1912/bco-dmo.875920.1",
     "schema:url": "https://doi.org/10.26008/1912/bco-dmo.875920.1"
   },
@@ -47,7 +47,7 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:propertyID": "https://registry.identifiers.org/registry/orcid",
+          "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/orcid"},
           "schema:value": "orcid:0000-0003-1161-6807",
           "schema:url": "https://orcid.org/0000-0003-1161-6807"
         }
@@ -80,7 +80,7 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:propertyID": "http://dbpedia.org/resource/Spatial_reference_system",
+          "schema:propertyID": {"@id": "http://dbpedia.org/resource/Spatial_reference_system"},
           "schema:name": "Spatial Reference System",
           "schema:value": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         },
@@ -88,7 +88,7 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:additionalType": "http://www.wikidata.org/entity/Q4018860",
+          "schema:additionalType": {"@id": "http://www.wikidata.org/entity/Q4018860"},
           "schema:propertyID": "WKT",
           "schema:name": "Well-Known Text",
           "schema:value": "POLYGON ((-97.04072 27.89544, -96.96442 27.89544, -96.96442 27.89544, -97.04072 27.89544, -97.04072 27.89544))"
@@ -205,7 +205,7 @@
       "schema:description": "<p>Year of collection in format YYYY</p>",
       "schema:unitText": "unitless",
       "schema:propertyID": [
-        "http://vocab.nerc.ac.uk/collection/P01/current/YEARXXXX/"
+        {"@id": "http://vocab.nerc.ac.uk/collection/P01/current/YEARXXXX/"}
       ],
       "schema:alternateName": [
         "year"
@@ -244,7 +244,7 @@
       "schema:description": "<p>Abundance of organisms</p>",
       "schema:unitText": "unitless",
       "schema:propertyID": [
-        "http://vocab.nerc.ac.uk/collection/P03/current/B070/"
+        {"@id": "http://vocab.nerc.ac.uk/collection/P03/current/B070/"}
       ],
       "schema:alternateName": [
         "abundance"
@@ -269,7 +269,7 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+          "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
           "schema:value": "doi:10.13039/100000141",
           "schema:url": "https://doi.org/10.13039/100000141"
         },

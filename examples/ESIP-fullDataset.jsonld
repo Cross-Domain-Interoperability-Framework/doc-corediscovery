@@ -11,7 +11,7 @@
     "@type": [
       "schema:PropertyValue"
     ],
-    "schema:propertyID": "https://registry.identifiers.org/registry/doi",
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "doi:10.1234/1234567890",
     "schema:url": "https://doi.org/10.1234/1234567890",
     "schema:sameAs": "http://doi.org/abcd"
@@ -49,7 +49,7 @@
         "@type": [
           "schema:PropertyValue"
         ],
-        "schema:propertyID": "https://registry.identifiers.org/registry/ark",
+        "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/ark"},
         "schema:value": "ark:/99152/t3v4yo3eeqepj0",
         "schema:url": "https://vocabularyserver.com/cnr/ml/snowterm/en/?ark=ark:/99152/t3v4yo3eeqepj0"
       }
@@ -106,7 +106,7 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:propertyID": "http://www.wikidata.org/entity/Q4018860",
+          "schema:propertyID": {"@id": "http://www.wikidata.org/entity/Q4018860"},
           "schema:name": "well-known text (WKT) representation of geometry",
           "schema:value": "POLYGON ((-75.8183 -68.4817, -68.5033 -68.4817, -68.5033 -65.08, -75.8183 -65.08, -75.8183 -68.4817))"
         },
@@ -114,7 +114,7 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:propertyID": "http://www.wikidata.org/entity/Q161779",
+          "schema:propertyID": {"@id": "http://www.wikidata.org/entity/Q161779"},
           "schema:name": "Spatial Reference System",
           "schema:value": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
@@ -166,7 +166,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20860"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20860"}
       ],
       "schema:name": "cruiseid",
       "schema:description": "cruise identification",
@@ -177,7 +177,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20861"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20861"}
       ],
       "schema:name": "year",
       "schema:description": "year of experiment",
@@ -188,7 +188,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20862"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20862"}
       ],
       "schema:name": "sample_id",
       "schema:description": "sample identification: WBC=whole body clearance expt.; WBF=whole body fluorescence on collection"
@@ -198,7 +198,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20863"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20863"}
       ],
       "schema:name": "time_sample",
       "schema:description": "Number of minutes between collection and sampling for pigment content; decline of pigment content with time was used to calculate time to clear the gut of pigment.",
@@ -209,7 +209,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20864"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20864"}
       ],
       "schema:name": "pigment_content",
       "schema:description": "pigment content",
@@ -220,7 +220,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20865"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20865"}
       ],
       "schema:name": "stage_id",
       "schema:description": "stage development index of larvae in sample (furcilia = F1-6 = 1-6,  juvenile = J=7)"
@@ -230,7 +230,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20866"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20866"}
       ],
       "schema:name": "wet_weight",
       "schema:description": "average wet weight/larvae in sample",
@@ -241,7 +241,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20874"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20874"}
       ],
       "schema:name": "lat",
       "schema:description": "latitude, in decimal degrees, North is positive, negative denotes South",
@@ -252,7 +252,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20875"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20875"}
       ],
       "schema:name": "lon",
       "schema:description": "longitude, in decimal degrees, East is positive, negative denotes West",
@@ -263,7 +263,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20876"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20876"}
       ],
       "schema:name": "day_local",
       "schema:description": "day of month, local time"
@@ -273,7 +273,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20877"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20877"}
       ],
       "schema:name": "month_local",
       "schema:description": "month, local time"
@@ -283,7 +283,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20878"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20878"}
       ],
       "schema:name": "time_local",
       "schema:description": "time of day, local time, using 2400 clock format"
@@ -293,7 +293,7 @@
         "schema:PropertyValue"
       ],
       "schema:propertyID": [
-        "http://lod.example-data-repository.org/id/dataset-parameter/20879"
+        {"@id": "http://lod.example-data-repository.org/id/dataset-parameter/20879"}
       ],
       "schema:name": "yrday_local",
       "schema:description": "local day and decimal time, as 326.5 for the 326th day of the year, or November 22 at 1200 hours (noon)"

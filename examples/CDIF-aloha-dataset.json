@@ -54,7 +54,7 @@
             "@type": [
               "schema:PropertyValue"
             ],
-            "schema:propertyID": "http://dbpedia.org/resource/Spatial_reference_system",
+            "schema:propertyID": {"@id": "http://dbpedia.org/resource/Spatial_reference_system"},
             "schema:value": "http://www.w3.org/2003/01/geo/wgs84_pos#lat_long"
           }
         ],
@@ -133,7 +133,7 @@
       ],
       "schema:name": "Latitude",
       "schema:propertyID": [
-        "https://vocab.nerc.ac.uk/collection/P01/current/ALATZZ01/"
+        {"@id": "https://vocab.nerc.ac.uk/collection/P01/current/ALATZZ01/"}
       ],
       "schema:url": "https://www.bco-dmo.org/dataset-parameter/849759",
       "schema:description": "Latitude where water samples were collected; north is positive. Latitude is a geographic coordinate which refers to the angle from a point on the Earth's surface to the equatorial plane",
@@ -153,7 +153,7 @@
       ],
       "schema:name": "NO2_NO3",
       "schema:propertyID": [
-        "http://vocab.nerc.ac.uk/collection/P01/current/MDMAP006/"
+        {"@id": "http://vocab.nerc.ac.uk/collection/P01/current/MDMAP006/"}
       ],
       "schema:url": "https://www.bco-dmo.org/dataset-parameter/849779",
       "schema:description": "Nitrate + nitrite concentration per mass seawater",
@@ -165,7 +165,7 @@
       ],
       "schema:name": "QUALT8",
       "schema:propertyID": [
-        "https://exchange-format.readthedocs.io/en/latest/quality.html#quality-codes"
+        {"@id": "https://exchange-format.readthedocs.io/en/latest/quality.html#quality-codes"}
       ],
       "schema:url": "https://www.bco-dmo.org/dataset-parameter/849842",
       "schema:description": "Nitrate + nitrite quality flag; based on a PI established code; identifies a problem/quality issue with sample(s) from a given water bottle or single observation",

@@ -120,7 +120,7 @@ Building on the object-reference convention above, CDIF profiles set a JSON-LD s
 
 Free-label strings (`"temperature"`, `"MaterialSample"`) remain valid as string values. `schema:DefinedTerm` objects also satisfy the rule.
 
-This profile's SHACL rules (`discoveryDocRules.shacl`) do not check this rule in general; that check ships with the manifest, provenance and XAS rules. The one case checked here is `cdifd:catalogRecordTypeLiteralShape`, which reports a `sh:Violation` when `schema:additionalType` carries the plain string `"dcat:CatalogRecord"`.
+This profile's SHACL rules (`discoveryDocRules.shacl`) check this rule on every `schema:propertyID` and `schema:additionalType` value, and report a `sh:Violation` for a URI-shaped string literal. An object passes the check when it has an `@id` or is typed `schema:DefinedTerm`.
 
 Correct:
 
@@ -134,7 +134,7 @@ Correct:
 ]
 ```
 
-Incorrect (of these, this profile's SHACL flags only the `"dcat:CatalogRecord"` string):
+Incorrect (this profile's SHACL flags both strings):
 
 ```json
 "schema:additionalType": ["dcat:CatalogRecord"],

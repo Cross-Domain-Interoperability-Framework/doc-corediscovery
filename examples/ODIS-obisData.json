@@ -87,7 +87,7 @@
         "@type": [
           "schema:PropertyValue"
         ],
-        "schema:propertyID": "http://dbpedia.org/resource/Spatial_reference_system",
+        "schema:propertyID": {"@id": "http://dbpedia.org/resource/Spatial_reference_system"},
         "schema:value": "http://www.w3.org/2003/01/geo/wgs84_pos#lat_long"
       }
     }
