@@ -702,6 +702,19 @@ cdifd:agentInRoleDefinedTermShape a sh:NodeShape ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:termLabelProperty ] ) ;
     sh:targetClass schema:DefinedTerm .
 
+cdifd:catalogRecordAdditionalTypeIRIShape a sh:NodeShape ;
+    sh:property [ sh:message "Every schema:additionalType of a catalog record must be an IRI reference, written {\"@id\": ...}." ;
+            sh:nodeKind sh:IRI ;
+            sh:path schema:additionalType ;
+            sh:severity sh:Violation ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this <http://schema.org/additionalType> <http://www.w3.org/ns/dcat#CatalogRecord> .
+            }
+        """ ] .
+
 cdifd:catalogRecordNotAClassShape a sh:NodeShape ;
     sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
     sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
