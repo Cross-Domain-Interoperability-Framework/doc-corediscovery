@@ -95,7 +95,7 @@
     "schema:name": "Marine Geoscience Data System (MGDS)",
     "schema:url": "https://www.marine-geo.org/",
     "schema:description": "The Marine Geoscience Data System (MGDS) is a trusted data repository that provides free public access to a curated collection of marine geophysical data products and complementary data related to understanding the formation and evolution of the seafloor and sub-seafloor. Developed and operated by domain scientists and technical specialists with deep knowledge about the creation, analysis and scientific interpretation of marine geoscience data, the system makes available a digital library of data files described by a rich curated metadata catalog. MGDS provides tools and services for the discovery and download of data collected throughout the global oceans produced primarily by National Science Foundation (NSF) supported researchers, and is the recommended data repository for NSF-funded Marine Geology and Geophysics projects.",
-    "logo": {
+    "schema:logo": {
       "@type": [
         "schema:ImageObject"
       ],
@@ -110,7 +110,7 @@
       "schema:url": "https://www.marine-geo.org/about/contact.php",
       "schema:contactType": "Information"
     },
-    "parentOrganization": {
+    "schema:parentOrganization": {
       "@type": [
         "schema:Organization"
       ],
@@ -121,18 +121,19 @@
         "@type": [
           "schema:PostalAddress"
         ],
-        "streetAddress": "61 Route 9W",
-        "addressLocality": "Palisades",
-        "addressRegion": "NY",
-        "postalCode": "10964-1000",
-        "addressCountry": "USA"
+        "schema:streetAddress": "61 Route 9W",
+        "schema:addressLocality": "Palisades",
+        "schema:addressRegion": "NY",
+        "schema:postalCode": "10964-1000",
+        "schema:addressCountry": "USA"
       },
-      "parentOrganization": {
+      "schema:parentOrganization": {
         "@type": [
           "schema:Organization"
         ],
         "@id": "https://viaf.org/viaf/156836332/",
-        "legalName": "Columbia University",
+        "schema:name": "Columbia University",
+        "schema:legalName": "Columbia University",
         "schema:url": "http://www.columbia.edu/"
       }
     },
@@ -141,25 +142,27 @@
         "schema:Organization"
       ],
       "@id": "http://dx.doi.org/10.13039/100000085",
-      "legalName": "Directorate for Geosciences",
+      "schema:name": "Directorate for Geosciences",
+      "schema:legalName": "Directorate for Geosciences",
       "schema:alternateName": "NSF-GEO",
       "schema:url": "http://www.nsf.gov",
-      "parentOrganization": {
+      "schema:parentOrganization": {
         "@type": [
           "schema:Organization"
         ],
         "@id": "http://dx.doi.org/10.13039/100000001",
-        "legalName": "National Science Foundation",
+        "schema:name": "National Science Foundation",
+        "schema:legalName": "National Science Foundation",
         "schema:alternateName": "NSF",
         "schema:url": "http://www.nsf.gov"
       }
     },
-    "publishingPrinciples": {
+    "schema:publishingPrinciples": {
       "@id": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
       "@type": [
         "schema:DigitalDocument"
       ],
-      "schema:additionalType": "gdx:Protocol-License",
+      "schema:additionalType": "Protocol-License",
       "schema:name": "Dataset Usage License",
       "schema:description": "Creative Commons Attribution-NonCommercial-Share Alike 3.0 United States [CC BY-NC-SA 3.0]",
       "schema:url": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
