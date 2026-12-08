@@ -772,7 +772,7 @@ Provides information to request data through a web accessible service endpoint. 
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'WebAPI\', other types optional|
 |`schema:serviceType`|**Required**|string or [DefinedTerm](#defined-term)|
-|`schema:termsOfService`|**Required**|string or [LabeledLink](#labeled-link)|
+|`schema:termsOfService`|**Required**, Repeatable|array of string, [object reference](#object-reference) or [LabeledLink](#labeled-link), at least one|
 |`schema:potentialAction`|**Required**, Repeatable|[Action](#action)|
 |`schema:documentation`|Optional|string or [LabeledLink](#labeled-link)|
 
@@ -790,8 +790,8 @@ Provides information to request data through a web accessible service endpoint. 
 
 ### schema:termsOfService
 
-* **Cardinality:** Required
-* **Content:** string or [LabeledLink](#labeled-link)
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, [object reference](#object-reference) or [LabeledLink](#labeled-link), at least one
 * **Description:** Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.
 
 ### schema:documentation
@@ -1183,7 +1183,7 @@ A quality measurement reported to assess the resource, naming the measure and gi
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'dqv:QualityMeasurement\'|
 |`dqv:isMeasurementOf`|**Required**|string, [object reference](#object-reference), or [DefinedTerm](#defined-term)|
-|`dqv:value`|**Required**|string or number|
+|`dqv:value`|**Required**|string, number or [DefinedTerm](#defined-term)|
 
 ### @type
 
@@ -1199,8 +1199,8 @@ A quality measurement reported to assess the resource, naming the measure and gi
 ### dqv:value
 
 * **Cardinality:** Required
-* **Content:** string or number
-* **Description:** specifies the value of the measure specified
+* **Content:** string, number or [DefinedTerm](#defined-term)
+* **Description:** specifies the value of the measure specified Use a `schema:DefinedTerm` for a result taken from a vocabulary.
 
 ## Place
 
@@ -1327,20 +1327,20 @@ The value of a [Place](#place)'s `geosparql:hasGeometry`: a single object (not a
 
 |property|cardinality|content|
 |-|-|-|
-|`geosparql:asWKT`|**Required**|typed string -- a single object {\"@type\": \"geosparql:wktLiteral\", \"@value\": string}|
-|`@type`|Optional, Repeatable|string:uri|
+|`geosparql:asWKT`|**Required**, Repeatable|array of one or more typed strings, each {\"@type\": \"geosparql:wktLiteral\", \"@value\": string}|
+|`@type`|**Required**|array holding exactly one `sf:` geometry type|
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
-* **Content:** string:uri
-* **Description:** should be one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: is http://www.opengis.net/ont/sf#). SHACL reports a Warning when the type is missing or is anything else. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl
+* **Cardinality:** Required
+* **Content:** array holding one string
+* **Description:** an array holding exactly one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: is http://www.opengis.net/ont/sf#). The JSON Schema rejects a geometry without it or with any other type; SHACL reports a Warning. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl
 
 ### geosparql:asWKT
 
-* **Cardinality:** Required
-* **Content:** typed string -- a single object {\"@type\": \"geosparql:wktLiteral\", \"@value\": string}
-* **Description:** geosparql specifies that a well known text (WKT) geometry object has an \@value that is a WKT string (e.g. \'POINT(-76 -18)\'), and an \@type \"geosparql:wktLiteral\". Give \@type as a single string; the array form is deprecated (invalid JSON-LD). The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. `<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)`.
+* **Cardinality:** Required, Repeatable
+* **Content:** array of one or more typed strings, each {\"@type\": \"geosparql:wktLiteral\", \"@value\": string}
+* **Description:** geosparql specifies that a well known text (WKT) geometry object has an \@value that is a WKT string (e.g. \'POINT(-76 -18)\'), and an \@type \"geosparql:wktLiteral\". Give \@type as a single string; the array form is deprecated (invalid JSON-LD). The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. `<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)`. The value is an array, even for one string; repeat it to give the same geometry in more than one coordinate reference system.
 
 ## time:Proper Interval
 
@@ -1351,8 +1351,8 @@ Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Pal
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string:uri; the list must include \'time:ProperInterval\'|
-|`time:intervalStartedBy`|Choice-at least one of time:intervalFinishedBy, time:intervalStartedBy is required|string (URI or CURIE of a named era, e.g. isc:LowerDevonian)|
-|`time:intervalFinishedBy`|Choice-at least one of time:intervalFinishedBy, time:intervalStartedBy is required|string (URI or CURIE of a named era, e.g. isc:LowerDevonian)|
+|`time:intervalStartedBy`|Choice-at least one of time:intervalFinishedBy, time:intervalStartedBy is required|[object reference](#object-reference) to a named era, e.g. `{"@id": "isc:LowerDevonian"}`|
+|`time:intervalFinishedBy`|Choice-at least one of time:intervalFinishedBy, time:intervalStartedBy is required|[object reference](#object-reference) to a named era, e.g. `{"@id": "isc:LowerDevonian"}`|
 |`time:hasBeginning`|Choice-at least one of time:hasBeginning, time:hasEnd is required|[time:Instant](#timeinstant)|
 |`time:hasEnd`|Choice-at least one of time:hasBeginning, time:hasEnd is required|[time:Instant](#timeinstant)|
 |`schema:description`|Optional|string|
@@ -1373,13 +1373,13 @@ Choice:
 ### time:intervalStartedBy
 
 * **Cardinality:** Choice-at least one of time:intervalFinishedBy, time:intervalStartedBy is required
-* **Content:** string (URI or CURIE of a named era, e.g. isc:LowerDevonian)
+* **Content:** [object reference](#object-reference) to a named era, e.g. `{"@id": "isc:LowerDevonian"}`
 * **Description:** identifier for a named time ordinal era that is older bound of time interval, e.g. \'isc:LowerDevonian\'
 
 ### time:intervalFinishedBy
 
 * **Cardinality:** Choice-at least one of time:intervalFinishedBy, time:intervalStartedBy is required
-* **Content:** string (URI or CURIE of a named era, e.g. isc:LowerDevonian)
+* **Content:** [object reference](#object-reference) to a named era, e.g. `{"@id": "isc:LowerDevonian"}`
 * **Description:** identifier for a named time ordinal era that is younger bound of time interval, e.g. \'isc:LowerDevonian\'
 
 OR:
@@ -1689,7 +1689,7 @@ This is the type used for links that have an associated semantic conveyed by the
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'LinkRole\'|
 |`schema:linkRelationship`|**Required**|string or [DefinedTerm](#defined-term)|
-|`schema:target`|Optional|[EntryPoint](#entrypoint)|
+|`schema:target`|**Required**|[EntryPoint](#entrypoint), with `schema:url`|
 
 ### @type
 
@@ -1704,9 +1704,9 @@ This is the type used for links that have an associated semantic conveyed by the
 
 ### schema:target
 
-* **Cardinality:** Optional
-* **Content:** [EntryPoint](#entrypoint)
-* **Description:** URL for link target, along with a label and encoding format for the target resource.
+* **Cardinality:** Required
+* **Content:** [EntryPoint](#entrypoint), with `schema:url`
+* **Description:** URL for link target, along with a label and encoding format for the target resource. The target is typed `schema:EntryPoint` and must give its `schema:url`.
 
 ## PropertyValue-(identifier)
 
@@ -1754,7 +1754,7 @@ A checksum for a downloadable file; the value of a Data Download's `spdx:checksu
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'spdx:Checksum\'|
 |`spdx:algorithm`|**Required**|string|
-|`spdx:checksumValue`|**Required**|string|
+|`spdx:checksumValue`|**Required**|string of hexadecimal digits|
 
 ### @type
 
@@ -1770,5 +1770,5 @@ A checksum for a downloadable file; the value of a Data Download's `spdx:checksu
 ### spdx: checksumValue
 
 * **Cardinality:** Required
-* **Content:** string
-* **Description:** the checksum string.
+* **Content:** string of hexadecimal digits
+* **Description:** the checksum, written as hexadecimal digits (`0-9`, `a-f`, `A-F`).
