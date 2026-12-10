@@ -904,8 +904,8 @@ cdifd:qualityMeasurementNode a sh:NodeShape ;
         [ sh:message "a dataquality measurement must report a result value" ;
             sh:minCount 1 ;
             sh:path dqv:value ],
-        [ sh:message "dqv:value must be a string, a number or a schema:DefinedTerm." ;
-            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] [ sh:class schema:DefinedTerm ] ) ;
+        [ sh:message "dqv:value must be a string or a schema:DefinedTerm." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path dqv:value ] ;
     sh:targetClass dqv:QualityMeasurement .
 
