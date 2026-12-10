@@ -10,7 +10,7 @@
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "sf": "http://www.opengis.net/ont/sf#",
     "time": "http://www.w3.org/2006/time#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
   },
   "@id": "ex:completeDiscoveryDataset42",
   "@type": [

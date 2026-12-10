@@ -246,7 +246,7 @@ Namespace prefixes use in CDIF Discovery schema.org JSON-LD objects are specifie
 \"dcterms\": \"http://purl.org/dc/terms/\",\
 \"geosparql\": \"http://www.opengis.net/ont/geosparql#\",\
 \"spdx\": \"http://spdx.org/rdf/terms#\",\
-\"cdi\": \"http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/\",\
+\"cdi\": \"http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/\",\
 \"csvw\": \"http://www.w3.org/ns/csvw#\",\
 \"prov\": \"http://www.w3.org/ns/prov#\",\
 \"time\": \"http://www.w3.org/2006/time#\",\
