@@ -771,7 +771,7 @@ Provides information to request data through a web accessible service endpoint. 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'WebAPI\', other types optional|
-|`schema:serviceType`|**Required**|string or [DefinedTerm](#defined-term)|
+|`schema:serviceType`|**Required**, Repeatable|array of: string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept|
 |`schema:termsOfService`|**Required**, Repeatable|array of string, [object reference](#object-reference) or [LabeledLink](#labeled-link), at least one|
 |`schema:potentialAction`|**Required**, Repeatable|[Action](#action)|
 |`schema:documentation`|Optional|string or [LabeledLink](#labeled-link)|
@@ -784,8 +784,8 @@ Provides information to request data through a web accessible service endpoint. 
 
 ### schema:serviceType
 
-* **Cardinality:** Required
-* **Content:** string or [DefinedTerm](#defined-term)
+* **Cardinality:** Required, Repeatable
+* **Content:** array of: string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept
 * **Description:** Specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers. Services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types.
 
 ### schema:termsOfService
@@ -913,7 +913,7 @@ An organisation acting as an agent: a creator, contributor, publisher, provider,
 |`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
 |`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
-|`schema:alternateName`|Optional, Repeatable|string|
+|`schema:alternateName`|Optional, Repeatable|array of string|
 |`schema:description`|Optional|string|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
 
@@ -950,7 +950,7 @@ An organisation acting as an agent: a creator, contributor, publisher, provider,
 ### schema:alternateName
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** string
+* **Content:** array of string
 * **Description:** other labels by which the organisation might be known
 
 ### schema:description
@@ -978,7 +978,7 @@ Object representing a person.
 |`schema:identifier`|Required if no name|string.uri or [PropertyValue-(identifier)](#propertyvalue-identifier)|
 |`@id`|Optional|string.uri|
 |`schema:description`|Optional|string|
-|`schema:alternateName`|Optional, Repeatable|string|
+|`schema:alternateName`|Optional, Repeatable|array of string|
 |`schema:affiliation`|Optional|[Organization](#organization)|
 |`schema:contactPoint`|Optional|[ContactPoint](#contactpoint)|
 |`schema:sameAs`|Optional, Repeatable|string, [object reference](#object-reference)|
@@ -1016,7 +1016,7 @@ Object representing a person.
 ### schema:alternateName
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** string
+* **Content:** array of string
 * **Description:** Other names by which the person is known.
 
 ### schema:affiliation
@@ -1094,11 +1094,11 @@ A variable that the dataset measures; the item type of the Dataset's `variableMe
 |`schema:name`|**Required**|string|
 |`@id`|Optional|string.uri|
 |`schema:description`|Optional|string|
-|`schema:alternateName`|Optional, Repeatable|string|
+|`schema:alternateName`|Optional, Repeatable|array of string|
 |`schema:measurementTechnique`|Optional|string, [object reference](#object-reference), or [DefinedTerm](#defined-term)|
 |`schema:propertyID`|Optional, Repeatable|string, [object reference](#object-reference), or [DefinedTerm](#defined-term)|
 |`schema:unitText`|Optional|string|
-|`schema:unitCode`|Optional|string, [object reference](#object-reference), or [DefinedTerm](#defined-term)|
+|`schema:unitCode`|Optional|string or [DefinedTerm](#defined-term)|
 |`schema:minValue`|Optional|number|
 |`schema:maxValue`|Optional|number|
 |`schema:url`|Optional|string or [LabeledLink](#labeled-link)|
@@ -1128,7 +1128,7 @@ A variable that the dataset measures; the item type of the Dataset's `variableMe
 ### schema:alternateName
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** string
+* **Content:** array of string
 * **Description:** human intelligible name for variable that conveys semantics
 
 ### schema:measurementTechnique
@@ -1152,7 +1152,7 @@ A variable that the dataset measures; the item type of the Dataset's `variableMe
 ### schema:unitCode
 
 * **Cardinality:** Optional
-* **Content:** string, [object reference](#object-reference), or [DefinedTerm](#defined-term)
+* **Content:** string or [DefinedTerm](#defined-term)
 * **Description:** URI or code identifying the unit of measure
 
 ### schema:minValue
@@ -1182,8 +1182,8 @@ A quality measurement reported to assess the resource, naming the measure and gi
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'dqv:QualityMeasurement\'|
-|`dqv:isMeasurementOf`|**Required**|string, [object reference](#object-reference), or [DefinedTerm](#defined-term)|
-|`dqv:value`|**Required**|string, number or [DefinedTerm](#defined-term)|
+|`dqv:isMeasurementOf`|**Required**, Repeatable|array of: string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept|
+|`dqv:value`|**Required**|string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept|
 
 ### @type
 
@@ -1192,14 +1192,14 @@ A quality measurement reported to assess the resource, naming the measure and gi
 
 ### dqv:isMeasurementOf
 
-* **Cardinality:** Required
-* **Content:** string, [object reference](#object-reference), or [DefinedTerm](#defined-term)
+* **Cardinality:** Required, Repeatable
+* **Content:** array of: string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept
 * **Description:** specifies the quality measure type whose value is specified in this QualityMeasurement
 
 ### dqv:value
 
 * **Cardinality:** Required
-* **Content:** string, number or [DefinedTerm](#defined-term)
+* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept
 * **Description:** specifies the value of the measure specified Use a `schema:DefinedTerm` for a result taken from a vocabulary.
 
 ## Place
@@ -1216,7 +1216,7 @@ A named or geolocated place; the value of `spatialCoverage`. At least one of nam
 |`geosparql:hasGeometry`|Required if no name, identifier, or geo|[sf:SimpleFeature](#sfsimplefeature)|
 |`@type`|Optional, Repeatable|string.uri; the list must include \"Place\"|
 |`schema:additionalType`|Optional, Repeatable|string, [object reference](#object-reference), [DefinedTerm](#defined-term) or skos:Concept (an inline concept needs an `@id`); URI-shaped values must be `{"@id": "..."}` (see [URI-shape values](#uri-shape-values-in-propertyid-and-additionaltype))|
-|`schema:alternateName`|Optional, Repeatable|string, [DefinedTerm](#defined-term)|
+|`schema:alternateName`|Optional, Repeatable|array of string|
 
 ### @type
 
@@ -1258,7 +1258,7 @@ CHOICE. At least one of name, identifier, geo, or geosparql:hasGeometry is requi
 ### schema:alternateName
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** string, [DefinedTerm](#defined-term)
+* **Content:** array of string
 * **Description:** multiple place names or [DefinedTerm](#defined-term)s that have a place name and URI for the location
 
 ## GeoCoordinates
@@ -1574,7 +1574,7 @@ Use to document the URL that is the target for invoking an action, or that is th
 |`schema:httpMethod`|Optional, Repeatable|string, one of GET, PUT, POST, PATCH, DELETE, COPY, HEAD, OPTIONS, PROPFIND|
 |`schema:contentType`|Optional, Repeatable|string, MIME Type|
 |`schema:description`|Optional|string|
-|`schema:encodingFormat`|Optional|string, MIME TYPE|
+|`schema:encodingFormat`|Optional, Repeatable|array of string (MIME type)|
 |`schema:name`|Optional|string|
 |`schema:url`|Optional (recommended)|string.url|
 
@@ -1613,7 +1613,7 @@ Properties for the target of a [LinkRole](#linkrole):
 
 ### schema:encodingFormat
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** string, MIME TYPE
 * **Description:** MIME type / media type identifier for the representation of a linked object.
 
@@ -1753,7 +1753,7 @@ A checksum for a downloadable file; the value of a Data Download's `spdx:checksu
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'spdx:Checksum\'|
-|`spdx:algorithm`|**Required**|string|
+|`spdx:algorithm`|**Required**|string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept|
 |`spdx:checksumValue`|**Required**|string of hexadecimal digits|
 
 ### @type
@@ -1764,7 +1764,7 @@ A checksum for a downloadable file; the value of a Data Download's `spdx:checksu
 ### spdx:algorithm
 
 * **Cardinality:** Required
-* **Content:** string
+* **Content:** string, [object reference](#object-reference), [DefinedTerm](#defined-term), or skos:Concept
 * **Description:** Name or identifier for the algorithm used to calculate the checksum.
 
 ### spdx: checksumValue

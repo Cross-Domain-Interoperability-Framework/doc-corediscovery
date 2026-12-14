@@ -192,7 +192,7 @@
         ],
         "schema:identifier": "doi:10.13039/501100000780",
         "schema:name": "European Commission",
-        "schema:alternateName": "EC",
+        "schema:alternateName": ["EC"],
         "schema:url": "https://commission.europa.eu/index_en"
       }
     }
