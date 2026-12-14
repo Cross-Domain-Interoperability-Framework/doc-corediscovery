@@ -1565,7 +1565,7 @@ A term from a controlled vocabulary, used as the value of categorical properties
 
 [^ Back to TOC](#table-of-contents)
 
-Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship. The two uses have different shapes: the target of an [Action](#action) is a URL template for a service request, and the target of a [LinkRole](#linkrole) is a plain URL with a label and format.
+Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship. The two uses have different shapes: the target of an [Action](#action) is a URL template for a service request, and the target of a [LinkRole](#linkrole) is a plain URL with a label and format, or a name alone when the target has no web address.
 
 |property|cardinality|content|
 |-|-|-|
@@ -1609,7 +1609,7 @@ Properties for the target of an [Action](#action):
 * **Content:** string
 * **Description:** Text description of the request target.
 
-Properties for the target of a [LinkRole](#linkrole):
+Properties for the target of a [LinkRole](#linkrole). The target gives a `schema:url`, a `schema:name`, or both:
 
 ### schema:encodingFormat
 
@@ -1621,13 +1621,13 @@ Properties for the target of a [LinkRole](#linkrole):
 
 * **Cardinality:** Optional
 * **Content:** string
-* **Description:** Label for the resource located by the URL
+* **Description:** Label for the resource located by the URL. Required, and not empty, when the target of a LinkRole gives no `schema:url`: a target known only by a description, such as a cited work with no web address, carries the name alone.
 
 ### schema:url
 
 * **Cardinality:** Optional (recommended)
 * **Content:** string.url
-* **Description:** Locator that can be used to retrieve the target resource on the Web.
+* **Description:** Locator that can be used to retrieve the target resource on the Web. The target of a LinkRole gives this, a `schema:name`, or both.
 
 ## Labeled Link
 
@@ -1689,7 +1689,7 @@ This is the type used for links that have an associated semantic conveyed by the
 |-|-|-|
 |`@type`|**Required**, Repeatable|string.uri; the list must include \'LinkRole\'|
 |`schema:linkRelationship`|**Required**|string or [DefinedTerm](#defined-term)|
-|`schema:target`|**Required**|[EntryPoint](#entrypoint), with `schema:url`|
+|`schema:target`|**Required**|[EntryPoint](#entrypoint), with `schema:url` or `schema:name`|
 
 ### @type
 
@@ -1705,8 +1705,8 @@ This is the type used for links that have an associated semantic conveyed by the
 ### schema:target
 
 * **Cardinality:** Required
-* **Content:** [EntryPoint](#entrypoint), with `schema:url`
-* **Description:** URL for link target, along with a label and encoding format for the target resource. The target is typed `schema:EntryPoint` and must give its `schema:url`.
+* **Content:** [EntryPoint](#entrypoint), with `schema:url` or `schema:name`
+* **Description:** The link target: its URL, along with a label and encoding format for the target resource. The target is typed `schema:EntryPoint` and must give a `schema:url`, a non-empty `schema:name`, or both. A name alone is for a target with no web address, such as a cited work known only by its bibliographic description.
 
 ## PropertyValue-(identifier)
 
