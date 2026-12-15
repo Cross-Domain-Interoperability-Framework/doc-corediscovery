@@ -931,7 +931,7 @@ cdifd:spatialPlaceShape a sh:NodeShape ;
 cdifd:temporalCoverageNode a sh:NodeShape ;
     sh:property cdifd:temporalCoverageObjectProperty,
         cdifd:temporalExtentProperty ;
-    sh:targetSubjectsOf schema:temporalCoverage .
+    sh:targetClass schema:Dataset .
 
 cdifd:timeInstantNode a sh:NodeShape ;
     sh:property [ sh:class time:TimePosition ;
