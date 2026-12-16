@@ -64,7 +64,7 @@
       "@type": [
         "schema:DataDownload"
       ],
-      "schema:contentUrl": "",
+      "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
       "schema:description": "this data product is distributed in zip archive; contents of the archive are listed as parts. The component files are not individually accessible",
       "schema:encodingFormat": [
         "application/zip"
@@ -262,7 +262,6 @@
       "schema:name": "Richard, Stephen M."
     }
   },
-  "schema:url": "",
   "schema:variableMeasured": [
     {
       "@id": "http://example.org/base/#linenumber",
